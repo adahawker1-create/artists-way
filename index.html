@@ -1,292 +1,1774 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Artist's Way - Visual Journey Guide</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,600;1,400&family=Caveat:wght@400;600&display=swap" rel="stylesheet">
-<style>
-*{margin:0;padding:0;box-sizing:border-box}
-:root{
---rose:#e8a0bf;--peach:#f4c89a;--lavender:#c3a6d8;--sage:#a8c5a0;
---sky:#9ec5e0;--cream:#fdf6ec;--warm:#f9e8d0;--deep:#5c3d2e;
---gold:#d4a853;--blush:#f2d1d1;--mint:#c8e6d0;--coral:#e8937a;
-}
-html{scroll-behavior:smooth}
-body{font-family:'Lora',serif;background:var(--cream);color:var(--deep);overflow-x:hidden;min-height:100vh}
-body::before,body::after{content:'';position:fixed;border-radius:50%;filter:blur(80px);opacity:.25;z-index:-1;pointer-events:none}
-body::before{width:600px;height:600px;background:radial-gradient(circle,var(--rose),transparent);top:-100px;left:-100px}
-body::after{width:500px;height:500px;background:radial-gradient(circle,var(--lavender),transparent);bottom:-50px;right:-100px}
-.blob{position:fixed;border-radius:50%;filter:blur(90px);opacity:.18;z-index:-1;pointer-events:none}
-.blob-1{width:400px;height:400px;background:var(--peach);top:40%;left:50%}
-.blob-2{width:350px;height:350px;background:var(--mint);top:60%;right:10%}
-header{text-align:center;padding:2.5rem 1rem 1rem}
-header h1{font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,3.2rem);color:var(--deep);letter-spacing:.02em;margin-bottom:.3rem}
-header h1 span{font-style:italic;color:var(--coral)}
-header .subtitle{font-family:'Caveat',cursive;font-size:clamp(1.1rem,3vw,1.5rem);color:var(--lavender);margin-bottom:1.2rem}
-.streak-bar{display:flex;align-items:center;justify-content:center;gap:.8rem;background:linear-gradient(135deg,rgba(244,200,154,.35),rgba(232,160,191,.25));border-radius:2rem;padding:.6rem 1.4rem;margin:0 auto 1rem;max-width:420px;backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.5)}
-.streak-bar .flame{font-size:1.4rem;animation:flicker 1.5s ease-in-out infinite alternate}
-@keyframes flicker{0%{transform:scale(1) rotate(-3deg)}100%{transform:scale(1.12) rotate(3deg)}}
-.streak-bar .streak-text{font-family:'Caveat',cursive;font-size:1.15rem;color:var(--deep)}
-.streak-bar button{background:none;border:1.5px solid var(--coral);color:var(--coral);border-radius:1rem;padding:.25rem .7rem;font-family:'Lora',serif;font-size:.75rem;cursor:pointer;transition:.2s}
-.streak-bar button:hover{background:var(--coral);color:#fff}
-.quote-box{text-align:center;max-width:600px;margin:0 auto 1.5rem;padding:0 1rem;min-height:3.5rem;display:flex;align-items:center;justify-content:center}
-.quote-box blockquote{font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(.95rem,2.2vw,1.15rem);color:var(--lavender);opacity:1;transition:opacity .6s}
-.quote-box blockquote.fade{opacity:0}
-.progress-wrap{max-width:500px;margin:0 auto 2rem;padding:0 1.5rem}
-.progress-label{font-family:'Caveat',cursive;font-size:1.1rem;color:var(--deep);margin-bottom:.4rem;display:flex;justify-content:space-between}
-.progress-track{height:10px;background:rgba(92,61,46,.1);border-radius:5px;overflow:hidden}
-.progress-fill{height:100%;border-radius:5px;background:linear-gradient(90deg,var(--peach),var(--rose),var(--lavender));transition:width .6s cubic-bezier(.4,0,.2,1);width:0}
-.journey{max-width:820px;margin:0 auto;padding:0 1rem 4rem;position:relative}
-.journey::before{content:'';position:absolute;top:0;bottom:0;left:50%;width:3px;background:repeating-linear-gradient(180deg,var(--peach) 0,var(--peach) 12px,transparent 12px,transparent 20px);transform:translateX(-50%);opacity:.4;z-index:0}
-.week{position:relative;z-index:1;margin-bottom:1.8rem;display:flex;align-items:flex-start;gap:1.2rem;opacity:0;transform:translateY(20px);transition:opacity .5s,transform .5s}
-.week.visible{opacity:1;transform:translateY(0)}
-.week:nth-child(even){flex-direction:row-reverse;text-align:right}
-.week-dot{flex-shrink:0;width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-weight:700;font-size:1.1rem;color:#fff;cursor:pointer;transition:.3s;box-shadow:0 4px 15px rgba(0,0,0,.12);position:relative;z-index:2}
-.week-dot:hover{transform:scale(1.12);box-shadow:0 6px 20px rgba(0,0,0,.18)}
-.week-dot.completed{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--gold)}
-.week-dot.completed::after{content:'\2713';position:absolute;bottom:-4px;right:-4px;background:var(--gold);color:#fff;width:20px;height:20px;border-radius:50%;font-size:.7rem;display:flex;align-items:center;justify-content:center}
-.week-1 .week-dot{background:linear-gradient(135deg,#e8937a,#f4c89a)}
-.week-2 .week-dot{background:linear-gradient(135deg,#e8a0bf,#f2d1d1)}
-.week-3 .week-dot{background:linear-gradient(135deg,#d4a853,#f4c89a)}
-.week-4 .week-dot{background:linear-gradient(135deg,#a8c5a0,#c8e6d0)}
-.week-5 .week-dot{background:linear-gradient(135deg,#9ec5e0,#c3a6d8)}
-.week-6 .week-dot{background:linear-gradient(135deg,#d4a853,#e8a0bf)}
-.week-7 .week-dot{background:linear-gradient(135deg,#c3a6d8,#9ec5e0)}
-.week-8 .week-dot{background:linear-gradient(135deg,#e8937a,#d4a853)}
-.week-9 .week-dot{background:linear-gradient(135deg,#e8a0bf,#c3a6d8)}
-.week-10 .week-dot{background:linear-gradient(135deg,#a8c5a0,#9ec5e0)}
-.week-11 .week-dot{background:linear-gradient(135deg,#f4c89a,#e8937a)}
-.week-12 .week-dot{background:linear-gradient(135deg,#c3a6d8,#e8a0bf)}
-.week-card{flex:1;background:rgba(255,255,255,.7);backdrop-filter:blur(8px);border-radius:1.2rem;padding:1.2rem 1.4rem;border:1px solid rgba(255,255,255,.6);box-shadow:0 2px 20px rgba(92,61,46,.06);cursor:pointer;transition:.3s;max-width:340px}
-.week:nth-child(odd) .week-card{margin-right:auto}
-.week:nth-child(even) .week-card{margin-left:auto}
-.week-card:hover{box-shadow:0 6px 30px rgba(92,61,46,.1);transform:translateY(-2px)}
-.week-card h3{font-family:'Playfair Display',serif;font-size:1.05rem;margin-bottom:.15rem;color:var(--deep)}
-.week-card .theme{font-family:'Caveat',cursive;font-size:1rem;color:var(--coral);margin-bottom:.5rem}
-.week-details{max-height:0;overflow:hidden;transition:max-height .5s cubic-bezier(.4,0,.2,1),opacity .4s;opacity:0}
-.week-card.expanded .week-details{max-height:600px;opacity:1}
-.week-details section{margin-bottom:.7rem}
-.week-details h4{font-family:'Caveat',cursive;font-size:1.05rem;color:var(--lavender);margin-bottom:.2rem}
-.week-details p,.week-details li{font-size:.88rem;line-height:1.55;color:#6b4f3f}
-.week-details ul{list-style:none;padding:0}
-.week-details ul li::before{content:'\2726 ';color:var(--rose)}
-.complete-toggle{display:inline-flex;align-items:center;gap:.4rem;font-family:'Caveat',cursive;font-size:1rem;color:var(--sage);cursor:pointer;margin-top:.4rem;user-select:none}
-.complete-toggle input{accent-color:var(--gold);width:16px;height:16px}
-footer{text-align:center;padding:2rem 1rem 3rem;font-family:'Caveat',cursive;font-size:1.1rem;color:var(--lavender)}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-.header-icon{display:inline-block;animation:float 4s ease-in-out infinite;font-size:2rem;margin-bottom:.3rem}
-@media(max-width:600px){
-  .journey::before{left:27px}
-  .week,.week:nth-child(even){flex-direction:row!important;text-align:left!important}
-  .week:nth-child(even) .week-card{margin-left:0}
-  .week-dot{width:44px;height:44px;font-size:.95rem}
-  .week-card{max-width:none}
-}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Artist's Way - Your Creative Recovery Companion</title>
+    <meta name="description" content="A beautiful companion app for Julia Cameron's The Artist's Way - 12-week creative recovery program">
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="data:application/json;base64,eyJuYW1lIjoiVGhlIEFydGlzdCdzIFdheSIsInNob3J0X25hbWUiOiJBcnRpc3Qnc1dheSIsImRlc2NyaXB0aW9uIjoiWW91ciBjcmVhdGl2ZSByZWNvdmVyeSBjb21wYW5pb24iLCJzdGFydF91cmwiOiIvIiwiZGlzcGxheSI6InN0YW5kYWxvbmUiLCJiYWNrZ3JvdW5kX2NvbG9yIjoiI2ZkZjZlYyIsInRoZW1lX2NvbG9yIjoiI2U4OTM3YSIsImljb25zIjpbeyJzcmMiOiJkYXRhOmltYWdlL3N2Zyt4bWw7YmFzZTY0LFBITjJaeUI0Yld4dWN6MGlhSFIwY0RvdkwzZDNkeTUzTXk1dmNtY3ZNakF3TUM5emRtY2lJSFpwWlhkQ2IzZzlJakFnTUNBeE1qZ2dNVEk0SWo0S1BHTnBjbU5zWlNCamVEMGlOalFpSUdONVBTSTJOQ0lpSUhJOUlqVXdJaUJtYVd4c1BTSmpiakE0TlRkRlJTSXZQZ284TDNOMlp6ND0iLCJzaXplcyI6IjEyOHgxMjgiLCJ0eXBlIjoiaW1hZ2Uvc3ZnK3htbCJ9XX0=">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Caveat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* CSS Custom Properties */
+        :root {
+            /* Light Theme Colors - Premium Palette */
+            --cream: #fdf6ec;
+            --warm-cream: #f9e8d0;
+            --coral: #e8937a;
+            --muted-coral: #f4c1a9;
+            --sage: #a8c5a0;
+            --soft-sage: #c8e6c0;
+            --lavender: #c3a6d8;
+            --soft-lavender: #e1d3ed;
+            --deep-brown: #5c3d2e;
+            --medium-brown: #8b6f61;
+            --light-brown: #b8a394;
+            
+            /* Glass and Shadows */
+            --glass-bg: rgba(255, 255, 255, 0.25);
+            --glass-border: rgba(255, 255, 255, 0.4);
+            --shadow-soft: 0 8px 32px rgba(92, 61, 46, 0.08);
+            --shadow-medium: 0 12px 40px rgba(92, 61, 46, 0.12);
+            --shadow-strong: 0 16px 48px rgba(92, 61, 46, 0.16);
+            
+            /* Typography */
+            --font-body: 'Inter', sans-serif;
+            --font-heading: 'Playfair Display', serif;
+            --font-handwritten: 'Caveat', cursive;
+            
+            /* Transitions */
+            --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-bounce: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+        
+        /* Dark Theme */
+        [data-theme="dark"] {
+            --cream: #1a1a1a;
+            --warm-cream: #2a2a2a;
+            --deep-brown: #f4e6d3;
+            --medium-brown: #d4c4b7;
+            --light-brown: #a89586;
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+        }
+        
+        /* Reset and Base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+        
+        body {
+            font-family: var(--font-body);
+            background: var(--cream);
+            color: var(--deep-brown);
+            line-height: 1.6;
+            overflow-x: hidden;
+            transition: var(--transition-smooth);
+        }
+        
+        /* Background Blobs */
+        .bg-decoration {
+            position: fixed;
+            pointer-events: none;
+            z-index: -1;
+            opacity: 0.3;
+            filter: blur(120px);
+            animation: float 20s infinite ease-in-out;
+        }
+        
+        .blob-1 {
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, var(--coral), transparent);
+            top: -200px;
+            left: -200px;
+            animation-delay: 0s;
+        }
+        
+        .blob-2 {
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, var(--lavender), transparent);
+            top: 60%;
+            right: -150px;
+            animation-delay: -7s;
+        }
+        
+        .blob-3 {
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, var(--sage), transparent);
+            bottom: -100px;
+            left: 30%;
+            animation-delay: -14s;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            33% { transform: translate(30px, -30px) rotate(120deg); }
+            66% { transform: translate(-20px, 20px) rotate(240deg); }
+        }
+        
+        /* Navigation */
+        .nav-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--glass-border);
+            transition: var(--transition-smooth);
+        }
+        
+        .nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem 2rem;
+        }
+        
+        .logo {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--deep-brown);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .nav-link {
+            font-weight: 500;
+            color: var(--medium-brown);
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 2rem;
+            transition: var(--transition-smooth);
+            position: relative;
+        }
+        
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--deep-brown);
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+        }
+        
+        .nav-controls {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .theme-toggle {
+            background: none;
+            border: 2px solid var(--glass-border);
+            border-radius: 50%;
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: var(--transition-smooth);
+            backdrop-filter: blur(10px);
+        }
+        
+        .theme-toggle:hover {
+            background: var(--glass-bg);
+            transform: scale(1.1);
+        }
+        
+        /* Main Container */
+        .main-container {
+            padding-top: 100px;
+            min-height: 100vh;
+        }
+        
+        /* Section Base */
+        .section {
+            display: none;
+            padding: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            animation: fadeInUp 0.6s ease-out;
+        }
+        
+        .section.active {
+            display: block;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Home Section */
+        .hero {
+            text-align: center;
+            padding: 3rem 1rem 2rem;
+        }
+        
+        .hero-title {
+            font-family: var(--font-heading);
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 600;
+            color: var(--deep-brown);
+            margin-bottom: 1rem;
+            line-height: 1.1;
+        }
+        
+        .hero-subtitle {
+            font-family: var(--font-handwritten);
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
+            color: var(--coral);
+            margin-bottom: 2rem;
+        }
+        
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 3rem 0;
+        }
+        
+        .stat-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 1.5rem;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: var(--shadow-soft);
+            transition: var(--transition-smooth);
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-medium);
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--coral);
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--medium-brown);
+            font-weight: 500;
+        }
+        
+        .current-affirmation {
+            background: linear-gradient(135deg, var(--soft-sage), var(--soft-lavender));
+            border-radius: 2rem;
+            padding: 3rem;
+            margin: 3rem auto;
+            max-width: 800px;
+            text-align: center;
+            box-shadow: var(--shadow-soft);
+        }
+        
+        .affirmation-label {
+            font-family: var(--font-handwritten);
+            font-size: 1.1rem;
+            color: var(--medium-brown);
+            margin-bottom: 1rem;
+        }
+        
+        .affirmation-text {
+            font-family: var(--font-heading);
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
+            font-style: italic;
+            color: var(--deep-brown);
+            line-height: 1.4;
+        }
+        
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+        
+        .action-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 1.5rem;
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition-bounce);
+            text-decoration: none;
+            color: inherit;
+            box-shadow: var(--shadow-soft);
+        }
+        
+        .action-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: var(--shadow-strong);
+        }
+        
+        .action-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+        
+        .action-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--deep-brown);
+        }
+        
+        .action-desc {
+            font-size: 0.9rem;
+            color: var(--medium-brown);
+        }
+        
+        /* Journey Section */
+        .journey-intro {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .journey-title {
+            font-family: var(--font-heading);
+            font-size: 2.5rem;
+            color: var(--deep-brown);
+            margin-bottom: 1rem;
+        }
+        
+        .journey-desc {
+            font-size: 1.1rem;
+            color: var(--medium-brown);
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+        
+        .progress-overview {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 1.5rem;
+            padding: 2rem;
+            margin-bottom: 3rem;
+            box-shadow: var(--shadow-soft);
+        }
+        
+        .progress-bar {
+            height: 12px;
+            background: rgba(0,0,0,0.1);
+            border-radius: 6px;
+            overflow: hidden;
+            margin: 1rem 0;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--coral), var(--lavender));
+            border-radius: 6px;
+            transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            width: 0%;
+        }
+        
+        .progress-text {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 500;
+            color: var(--deep-brown);
+        }
+        
+        .weeks-container {
+            display: grid;
+            gap: 2rem;
+            position: relative;
+        }
+        
+        .week-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 1.5rem;
+            overflow: hidden;
+            transition: var(--transition-smooth);
+            box-shadow: var(--shadow-soft);
+        }
+        
+        .week-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-medium);
+        }
+        
+        .week-header {
+            padding: 2rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+        
+        .week-number {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: white;
+            flex-shrink: 0;
+            position: relative;
+        }
+        
+        .week-info {
+            flex: 1;
+        }
+        
+        .week-title {
+            font-family: var(--font-heading);
+            font-size: 1.4rem;
+            color: var(--deep-brown);
+            margin-bottom: 0.5rem;
+        }
+        
+        .week-theme {
+            color: var(--medium-brown);
+            font-size: 1rem;
+        }
+        
+        .week-status {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            color: var(--sage);
+            font-weight: 500;
+        }
+        
+        .expand-icon {
+            font-size: 1.5rem;
+            color: var(--medium-brown);
+            transition: transform 0.3s;
+        }
+        
+        .week-card.expanded .expand-icon {
+            transform: rotate(180deg);
+        }
+        
+        .week-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .week-card.expanded .week-content {
+            max-height: 2000px;
+        }
+        
+        .week-details {
+            padding: 0 2rem 2rem;
+        }
+        
+        .detail-section {
+            margin-bottom: 2rem;
+        }
+        
+        .detail-title {
+            font-family: var(--font-handwritten);
+            font-size: 1.2rem;
+            color: var(--coral);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .detail-content {
+            color: var(--deep-brown);
+            line-height: 1.7;
+        }
+        
+        .detail-content ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .detail-content li {
+            padding-left: 1.5rem;
+            position: relative;
+            margin-bottom: 0.5rem;
+        }
+        
+        .detail-content li::before {
+            content: "✦";
+            position: absolute;
+            left: 0;
+            color: var(--coral);
+        }
+        
+        .week-completion {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.5rem 2rem;
+            border-top: 1px solid var(--glass-border);
+            background: rgba(0,0,0,0.03);
+        }
+        
+        .complete-checkbox {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            font-family: var(--font-handwritten);
+            font-size: 1.1rem;
+            color: var(--deep-brown);
+            user-select: none;
+        }
+        
+        .complete-checkbox input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            accent-color: var(--sage);
+        }
+        
+        /* Morning Pages Section */
+        .writing-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .writing-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .writing-title {
+            font-family: var(--font-heading);
+            font-size: 2.5rem;
+            color: var(--deep-brown);
+            margin-bottom: 1rem;
+        }
+        
+        .writing-stats {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .writing-stat {
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--coral);
+            display: block;
+        }
+        
+        .stat-name {
+            font-size: 0.9rem;
+            color: var(--medium-brown);
+            font-weight: 500;
+        }
+        
+        .writing-controls {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .control-btn {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            border-radius: 2rem;
+            padding: 0.75rem 1.5rem;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            font-weight: 500;
+            color: var(--deep-brown);
+        }
+        
+        .control-btn:hover {
+            background: var(--coral);
+            color: white;
+        }
+        
+        .control-btn.active {
+            background: var(--sage);
+            color: white;
+        }
+        
+        .writing-area {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 1.5rem;
+            padding: 2rem;
+            box-shadow: var(--shadow-soft);
+        }
+        
+        .writing-textarea {
+            width: 100%;
+            min-height: 400px;
+            border: none;
+            background: transparent;
+            font-family: var(--font-body);
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--deep-brown);
+            resize: vertical;
+            outline: none;
+        }
+        
+        .writing-textarea::placeholder {
+            color: var(--light-brown);
+            font-style: italic;
+        }
+        
+        .dont-look-back .writing-textarea {
+            background: linear-gradient(to bottom, transparent 0%, transparent 70%, var(--cream) 100%);
+        }
+        
+        .writing-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            color: var(--medium-brown);
+        }
+        
+        /* About Section */
+        .about-container {
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+        
+        .about-title {
+            font-family: var(--font-heading);
+            font-size: 2.5rem;
+            color: var(--deep-brown);
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .about-content {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 1.5rem;
+            padding: 3rem;
+            box-shadow: var(--shadow-soft);
+            margin-bottom: 2rem;
+        }
+        
+        .about-content h3 {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            color: var(--coral);
+            margin: 2rem 0 1rem;
+        }
+        
+        .about-content h3:first-child {
+            margin-top: 0;
+        }
+        
+        .about-content p {
+            margin-bottom: 1.5rem;
+            color: var(--deep-brown);
+        }
+        
+        .about-content ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .about-content li {
+            padding-left: 1.5rem;
+            position: relative;
+            margin-bottom: 0.75rem;
+        }
+        
+        .about-content li::before {
+            content: "✦";
+            position: absolute;
+            left: 0;
+            color: var(--coral);
+        }
+        
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .nav {
+                padding: 1rem;
+            }
+            
+            .nav-links {
+                gap: 1rem;
+            }
+            
+            .nav-link {
+                padding: 0.4rem 0.8rem;
+                font-size: 0.9rem;
+            }
+            
+            .section {
+                padding: 1rem;
+            }
+            
+            .hero {
+                padding: 2rem 1rem;
+            }
+            
+            .hero-stats {
+                grid-template-columns: 1fr 1fr;
+                gap: 1rem;
+            }
+            
+            .stat-card {
+                padding: 1.5rem;
+            }
+            
+            .current-affirmation {
+                padding: 2rem;
+                margin: 2rem 0;
+            }
+            
+            .quick-actions {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            
+            .writing-stats {
+                gap: 2rem;
+            }
+            
+            .writing-controls {
+                justify-content: stretch;
+            }
+            
+            .control-btn {
+                flex: 1;
+                text-align: center;
+            }
+            
+            .week-header {
+                padding: 1.5rem;
+                gap: 1rem;
+            }
+            
+            .week-number {
+                width: 50px;
+                height: 50px;
+                font-size: 1.2rem;
+            }
+            
+            .week-title {
+                font-size: 1.2rem;
+            }
+            
+            .week-details {
+                padding: 0 1.5rem 1.5rem;
+            }
+        }
+        
+        /* Week-specific colors */
+        .week-1 .week-number { background: linear-gradient(135deg, #e8937a, #f4c1a9); }
+        .week-2 .week-number { background: linear-gradient(135deg, #e8a0bf, #f2d1d1); }
+        .week-3 .week-number { background: linear-gradient(135deg, #d4a853, #f4c89a); }
+        .week-4 .week-number { background: linear-gradient(135deg, #a8c5a0, #c8e6c0); }
+        .week-5 .week-number { background: linear-gradient(135deg, #9ec5e0, #c3a6d8); }
+        .week-6 .week-number { background: linear-gradient(135deg, #d4a853, #e8a0bf); }
+        .week-7 .week-number { background: linear-gradient(135deg, #c3a6d8, #9ec5e0); }
+        .week-8 .week-number { background: linear-gradient(135deg, #e8937a, #d4a853); }
+        .week-9 .week-number { background: linear-gradient(135deg, #e8a0bf, #c3a6d8); }
+        .week-10 .week-number { background: linear-gradient(135deg, #a8c5a0, #9ec5e0); }
+        .week-11 .week-number { background: linear-gradient(135deg, #f4c89a, #e8937a); }
+        .week-12 .week-number { background: linear-gradient(135deg, #c3a6d8, #e8a0bf); }
+        
+        .week-number.completed::after {
+            content: '✓';
+            position: absolute;
+            bottom: -5px;
+            right: -5px;
+            width: 24px;
+            height: 24px;
+            background: var(--sage);
+            border: 2px solid white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            color: white;
+        }
+        
+        /* Utilities */
+        .hidden {
+            display: none !important;
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
 </head>
 <body>
-<div class="blob blob-1"></div>
-<div class="blob blob-2"></div>
-<header>
-  <div class="header-icon">&#127912;</div>
-  <h1>The <span>Artist's</span> Way</h1>
-  <p class="subtitle">A 12-Week Visual Journey Guide</p>
-  <div class="streak-bar">
-    <span class="flame">&#128293;</span>
-    <span class="streak-text" id="streakText">Morning Pages: 0-day streak</span>
-    <button onclick="logPages()">Log Today</button>
-  </div>
-</header>
-<div class="quote-box">
-  <blockquote id="quote"></blockquote>
-</div>
-<div class="progress-wrap">
-  <div class="progress-label">
-    <span>Your Journey</span>
-    <span id="progressPct">0 / 12 weeks</span>
-  </div>
-  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
-</div>
-<div class="journey" id="journey"></div>
-<footer>
-  <p>&#10024; Every creative journey begins with a single morning page &#10024;</p>
-  <p style="font-size:.9rem;margin-top:.3rem">Inspired by Julia Cameron's <em>The Artist's Way</em></p>
-</footer>
-<script>
-var WEEKS = [
-  {num:1, title:"Recovering a Sense of Safety", color:"#e8937a",
-    concepts:["Your artist child","Shadow artists & toxic playmates","Core negative beliefs","Affirmations & blurts","The inner Censor"],
-    task:"Write your Artist Affirmations every morning. Identify your Censor and give it a silly name.",
-    affirmation:"I am a channel for creativity, and my work comes to good.",
-    morning:"Write 3 pages every morning. No exceptions, no judgement. This is the bedrock.",
-    date:"Visit a stationery shop and pick out a beautiful notebook or set of coloured pens that delight your inner artist child."},
-  {num:2, title:"Recovering a Sense of Identity", color:"#e8a0bf",
-    concepts:["Crazymakers","Scepticism as a block","Attention as creative fuel","The virtue trap","Nurturing your artist"],
-    task:"Write a letter FROM your inner artist child (age 8) to you. What does it need?",
-    affirmation:"I am willing to create. I am willing to learn to let myself create.",
-    morning:"Keep going! Morning Pages may feel awkward. That is normal. Write anyway.",
-    date:"Go somewhere you loved as a child: a park, a toy shop, a zoo. Let your inner kid lead."},
-  {num:3, title:"Recovering a Sense of Power", color:"#d4a853",
-    concepts:["Anger as a map","Synchronicity","Shame and the artist","Growth vs perfection","The crazy fear"],
-    task:"Describe your ideal creative life in detail. Where do you live? What do you make? Who supports you?",
-    affirmation:"I am allowed to nurture my artist. Creative recovery is a process.",
-    morning:"Anger in your pages? Good. Follow it. It is pointing you toward what matters.",
-    date:"Visit a museum or gallery you have never been to. Take no photos, just absorb."},
-  {num:4, title:"Recovering a Sense of Integrity", color:"#a8c5a0",
-    concepts:["Honest changes","Reading deprivation week","Buried dreams","Sense of adventure","The luxury of time"],
-    task:"Reading Deprivation this week! No reading (books, articles, social media). Fill the silence with creativity.",
-    affirmation:"I treat myself and my creativity with dignity and respect.",
-    morning:"Without reading to fill the gaps, your pages may get very interesting this week.",
-    date:"Do something physical and non-verbal: pottery, dancing, cooking a complex recipe, or a long walk in nature."},
-  {num:5, title:"Recovering a Sense of Possibility", color:"#9ec5e0",
-    concepts:["The virtue of limits","Finding your flow","Forbidden joys","Wish list of 20 things","Expanding your comfort zone"],
-    task:"Write a list of 20 things you enjoy doing. When did you last do each one?",
-    affirmation:"I am willing to use my creative talents. My creativity heals myself and others.",
-    morning:"Notice patterns in your pages. What keeps coming up? That is your creative compass.",
-    date:"Try something you have always wanted to but felt was silly: a dance class, finger painting, a magic shop visit."},
-  {num:6, title:"Recovering a Sense of Abundance", color:"#d4a853",
-    concepts:["The great creator","Luxury and deprivation","Counting your blessings","Money as creative energy","God jar / worry jar"],
-    task:"Create a God Jar (or Worry Jar). Write your fears on slips of paper and release them into it.",
-    affirmation:"I am creatively abundant. The universe is generous and supports my art.",
-    morning:"Try writing about abundance this week. What do you have plenty of? Surprise yourself.",
-    date:"Take yourself somewhere luxurious. Even small luxury counts. A fancy tea shop, a botanical garden, a vintage cinema."},
-  {num:7, title:"Recovering a Sense of Connection", color:"#c3a6d8",
-    concepts:["Listening to your artist","Perfectionism as refusal","Risk and jealousy","The jealousy map","Creative U-turns"],
-    task:"Map your jealousy. Who are you jealous of and why? This reveals your hidden creative desires.",
-    affirmation:"I am connected to a rich creative source. My creativity is a gift to the world.",
-    morning:"Let your pages wander freely this week. Connection comes from letting go of control.",
-    date:"Attend a live creative event alone: open mic, poetry reading, street art tour, live music."},
-  {num:8, title:"Recovering a Sense of Strength", color:"#e8937a",
-    concepts:["Surviving loss","The long game","Creative dry spells","Gain disguised as loss","Age and creativity"],
-    task:"Write about a creative loss or disappointment. How did it redirect you? What gift was hidden in it?",
-    affirmation:"I have the strength to create. My artistic voice matters and deserves expression.",
-    morning:"If the pages feel hard this week, write about the hardness. Resistance is material.",
-    date:"Visit a second-hand bookshop or charity shop. Find something unexpected that sparks curiosity."},
-  {num:9, title:"Recovering a Sense of Compassion", color:"#e8a0bf",
-    concepts:["Fear of success","Enthusiasm vs resistance","Creative blocks as boundaries","Becoming your own ally","Self-compassion practice"],
-    task:"Write a compassionate letter to your inner artist. Acknowledge their courage and the journey so far.",
-    affirmation:"I gently and compassionately nurture my creative self. I am enough.",
-    morning:"Be extra gentle with yourself in the pages. Write as you would to a dear friend.",
-    date:"Do something purely kind for yourself: a long bath, a favourite meal, a walk somewhere beautiful with no agenda."},
-  {num:10, title:"Recovering a Sense of Self-Protection", color:"#a8c5a0",
-    concepts:["The dangers of fame","Workaholism","Creative sabotage","Setting boundaries","Protecting new work"],
-    task:"Identify your creative boundaries. What drains you? Who drains you? Write a creative bill of rights.",
-    affirmation:"I protect my creative time and energy. My boundaries support my art.",
-    morning:"Notice if you are tempted to skip pages. That is the resistance you are learning to face.",
-    date:"Spend time in nature alone. No phone. Let the natural world refill your creative well."},
-  {num:11, title:"Recovering a Sense of Autonomy", color:"#f4c89a",
-    concepts:["Accepting your own creativity","The artist's independence","Success on your terms","Daily creative practice","Your creative tribe"],
-    task:"Define what creative success means to YOU, not your parents, not society. Write your creative manifesto.",
-    affirmation:"I am an autonomous creative being. I create on my own terms with joy.",
-    morning:"Your pages are YOUR practice now. Notice how far you have come since Week 1.",
-    date:"Visit an art supply shop and buy materials for a medium you have never tried. Watercolours? Clay? Collage supplies?"},
-  {num:12, title:"Recovering a Sense of Faith", color:"#c3a6d8",
-    concepts:["Trusting the journey","The mystery of creativity","Accepting the gift","The ongoing practice","Your creative future"],
-    task:"Write a letter to yourself one year from now. What has your creative life become? Trust the vision.",
-    affirmation:"I trust my creativity. I have faith in my journey and my art.",
-    morning:"You have built a practice. Morning Pages are now part of who you are. Keep going, always.",
-    date:"Plan a creative pilgrimage: a day devoted entirely to your art and your artist self. Celebrate how far you have come!"}
-];
-
-var QUOTES = [
-  "Leap, and the net will appear. \u2014 Julia Cameron",
-  "The desire to create is one of the deepest yearnings of the human soul. \u2014 Dieter F. Uchtdorf",
-  "Creativity takes courage. \u2014 Henri Matisse",
-  "You can\u2019t use up creativity. The more you use, the more you have. \u2014 Maya Angelou",
-  "Every child is an artist. The problem is how to remain an artist once we grow up. \u2014 Picasso",
-  "The creative adult is the child who survived. \u2014 Ursula K. Le Guin",
-  "Start where you are. Use what you have. Do what you can. \u2014 Arthur Ashe",
-  "Creativity is intelligence having fun. \u2014 Albert Einstein",
-  "What we play is life. \u2014 Louis Armstrong",
-  "The world always seems brighter when you\u2019ve just made something that wasn\u2019t there before. \u2014 Neil Gaiman",
-  "Perfectionism is not a quest for the best. It is a pursuit of the worst in ourselves. \u2014 Julia Cameron",
-  "Progress, not perfection, is what we should be asking of ourselves. \u2014 Julia Cameron",
-  "Filling the well, since it is art brain\u2019s job, requires the input of images. \u2014 Julia Cameron",
-  "Survival lies in sanity, and sanity lies in paying attention. \u2014 Julia Cameron",
-  "In order to retrieve your creativity, you need to find it. \u2014 Julia Cameron"
-];
-
-// State
-var completed = JSON.parse(localStorage.getItem("aw-completed") || "{}");
-var streak = JSON.parse(localStorage.getItem("aw-streak") || '{"count":0,"lastDate":""}');
-
-// Render weeks
-var journey = document.getElementById("journey");
-WEEKS.forEach(function(w) {
-  var isComplete = completed[w.num];
-  var div = document.createElement("div");
-  div.className = "week week-" + w.num;
-  div.innerHTML = '<div class="week-dot ' + (isComplete ? "completed" : "") + '" title="Week ' + w.num + '">' + w.num + '</div>'
-    + '<div class="week-card" onclick="toggleExpand(this)">'
-    + '<h3>Week ' + w.num + '</h3>'
-    + '<div class="theme">' + w.title + '</div>'
-    + '<div class="week-details">'
-    + '<section><h4>\uD83D\uDDDD\uFE0F Key Concepts</h4><ul>' + w.concepts.map(function(c){return '<li>'+c+'</li>';}).join("") + '</ul></section>'
-    + '<section><h4>\uD83C\uDFAF Core Task</h4><p>' + w.task + '</p></section>'
-    + '<section><h4>\uD83D\uDC9C Affirmation</h4><p><em>\u201C' + w.affirmation + '\u201D</em></p></section>'
-    + '<section><h4>\uD83D\uDCDD Morning Pages</h4><p>' + w.morning + '</p></section>'
-    + '<section><h4>\uD83C\uDFA8 Artist Date Idea</h4><p>' + w.date + '</p></section>'
-    + '<label class="complete-toggle" onclick="event.stopPropagation()">'
-    + '<input type="checkbox" ' + (isComplete ? "checked" : "") + ' onchange="toggleComplete(' + w.num + ',this)">'
-    + ' Mark as complete</label>'
-    + '</div></div>';
-  journey.appendChild(div);
-});
-
-function toggleExpand(card) {
-  card.classList.toggle("expanded");
-}
-
-function toggleComplete(num, cb) {
-  if (cb.checked) completed[num] = true;
-  else delete completed[num];
-  localStorage.setItem("aw-completed", JSON.stringify(completed));
-  var dot = cb.closest(".week").querySelector(".week-dot");
-  dot.classList.toggle("completed", cb.checked);
-  updateProgress();
-}
-
-function updateProgress() {
-  var count = Object.keys(completed).length;
-  document.getElementById("progressFill").style.width = (count / 12 * 100) + "%";
-  document.getElementById("progressPct").textContent = count + " / 12 weeks";
-}
-updateProgress();
-
-// Streak
-function updateStreakDisplay() {
-  document.getElementById("streakText").textContent = "Morning Pages: " + streak.count + "-day streak";
-}
-function logPages() {
-  var today = new Date().toISOString().slice(0, 10);
-  if (streak.lastDate === today) return;
-  var yesterday = new Date(Date.now() - 864e5).toISOString().slice(0, 10);
-  streak.count = (streak.lastDate === yesterday) ? streak.count + 1 : 1;
-  streak.lastDate = today;
-  localStorage.setItem("aw-streak", JSON.stringify(streak));
-  updateStreakDisplay();
-}
-updateStreakDisplay();
-
-// Quote rotator
-var qi = Math.floor(Math.random() * QUOTES.length);
-var qEl = document.getElementById("quote");
-qEl.textContent = QUOTES[qi];
-setInterval(function() {
-  qEl.classList.add("fade");
-  setTimeout(function() {
-    qi = (qi + 1) % QUOTES.length;
-    qEl.textContent = QUOTES[qi];
-    qEl.classList.remove("fade");
-  }, 600);
-}, 8000);
-
-// Intersection Observer for scroll animation
-var obs = new IntersectionObserver(function(entries) {
-  entries.forEach(function(e) { if (e.isIntersecting) e.target.classList.add("visible"); });
-}, {threshold: 0.15});
-document.querySelectorAll(".week").forEach(function(w) { obs.observe(w); });
-</script>
+    <!-- Background Decorations -->
+    <div class="bg-decoration blob-1"></div>
+    <div class="bg-decoration blob-2"></div>
+    <div class="bg-decoration blob-3"></div>
+    
+    <!-- Navigation -->
+    <div class="nav-container">
+        <nav class="nav">
+            <a href="#" class="logo" onclick="showSection('home')">
+                🎨 The Artist's Way
+            </a>
+            <ul class="nav-links">
+                <li><a href="#" class="nav-link active" onclick="showSection('home')" data-section="home">Home</a></li>
+                <li><a href="#" class="nav-link" onclick="showSection('journey')" data-section="journey">Journey</a></li>
+                <li><a href="#" class="nav-link" onclick="showSection('pages')" data-section="pages">Morning Pages</a></li>
+                <li><a href="#" class="nav-link" onclick="showSection('about')" data-section="about">About</a></li>
+            </ul>
+            <div class="nav-controls">
+                <button class="theme-toggle" onclick="toggleTheme()" title="Toggle dark mode">
+                    <span id="theme-icon">🌙</span>
+                </button>
+            </div>
+        </nav>
+    </div>
+    
+    <div class="main-container">
+        <!-- Home Section -->
+        <section id="home" class="section active">
+            <div class="hero">
+                <h1 class="hero-title">Welcome to Your Creative Recovery</h1>
+                <p class="hero-subtitle">Your companion for Julia Cameron's transformative 12-week journey</p>
+                
+                <div class="hero-stats">
+                    <div class="stat-card">
+                        <div class="stat-number" id="current-week-num">1</div>
+                        <div class="stat-label">Current Week</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="pages-streak">0</div>
+                        <div class="stat-label">Pages Streak</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="weeks-completed">0</div>
+                        <div class="stat-label">Weeks Complete</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="artist-dates">0</div>
+                        <div class="stat-label">Artist Dates</div>
+                    </div>
+                </div>
+                
+                <div class="current-affirmation">
+                    <div class="affirmation-label">Today's Affirmation</div>
+                    <div class="affirmation-text" id="current-affirmation-text">
+                        "I am a channel for God's creativity, and my work comes to good."
+                    </div>
+                </div>
+                
+                <div class="quick-actions">
+                    <a href="#" class="action-card" onclick="showSection('pages')">
+                        <span class="action-icon">✍️</span>
+                        <div class="action-title">Start Morning Pages</div>
+                        <div class="action-desc">Begin your daily 750-word stream of consciousness</div>
+                    </a>
+                    <a href="#" class="action-card" onclick="showCurrentWeek()">
+                        <span class="action-icon">🗺️</span>
+                        <div class="action-title">View Current Week</div>
+                        <div class="action-desc" id="current-week-title">Week 1 - Recovering a Sense of Safety</div>
+                    </a>
+                    <a href="#" class="action-card" onclick="logArtistDate()">
+                        <span class="action-icon">🎭</span>
+                        <div class="action-title">Log Artist Date</div>
+                        <div class="action-desc">Record your latest solo creative adventure</div>
+                    </a>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Journey Section -->
+        <section id="journey" class="section">
+            <div class="journey-intro">
+                <h1 class="journey-title">Your Creative Recovery Journey</h1>
+                <p class="journey-desc">Follow the 12-week path to unblock your creativity and recover your authentic artistic self.</p>
+                
+                <div class="progress-overview">
+                    <div class="progress-text">
+                        <span>Journey Progress</span>
+                        <span id="journey-progress-text">0 / 12 weeks completed</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="journey-progress-fill"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="weeks-container" id="weeks-container">
+                <!-- Weeks will be populated by JavaScript -->
+            </div>
+        </section>
+        
+        <!-- Morning Pages Section -->
+        <section id="pages" class="section">
+            <div class="writing-container">
+                <div class="writing-header">
+                    <h1 class="writing-title">Morning Pages</h1>
+                    <div class="writing-stats">
+                        <div class="writing-stat">
+                            <span class="stat-value" id="word-count">0</span>
+                            <span class="stat-name">Words</span>
+                        </div>
+                        <div class="writing-stat">
+                            <span class="stat-value" id="writing-time">00:00</span>
+                            <span class="stat-name">Time</span>
+                        </div>
+                        <div class="writing-stat">
+                            <span class="stat-value" id="pages-today">0/3</span>
+                            <span class="stat-name">Pages</span>
+                        </div>
+                    </div>
+                    
+                    <div class="writing-controls">
+                        <button class="control-btn" id="start-timer" onclick="toggleTimer()">Start Writing</button>
+                        <button class="control-btn" id="dont-look-back" onclick="toggleDontLookBack()">Don't Look Back</button>
+                        <button class="control-btn" onclick="clearPages()">Clear</button>
+                        <button class="control-btn" onclick="savePages()">Save Entry</button>
+                    </div>
+                </div>
+                
+                <div class="writing-area" id="writing-area">
+                    <textarea 
+                        class="writing-textarea" 
+                        id="pages-textarea" 
+                        placeholder="Begin your morning pages here... Write whatever comes to mind. There is no wrong way to do morning pages. The point is simply to move the pen."
+                        oninput="updateWordCount()"
+                    ></textarea>
+                    <div class="writing-footer">
+                        <span id="pages-info">Target: 750 words (~3 handwritten pages)</span>
+                        <span id="last-saved">Auto-saved</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- About Section -->
+        <section id="about" class="section">
+            <div class="about-container">
+                <h1 class="about-title">About The Artist's Way</h1>
+                
+                <div class="about-content">
+                    <h3>What is The Artist's Way?</h3>
+                    <p>The Artist's Way is a groundbreaking book by Julia Cameron that presents a 12-week program designed to help you recover your creativity. Published in 1992, it has helped millions of people worldwide reconnect with their creative selves and overcome the blocks that keep them from making art.</p>
+                    
+                    <h3>The Core Tools</h3>
+                    <ul>
+                        <li><strong>Morning Pages:</strong> Three pages of longhand, stream-of-consciousness writing, done first thing in the morning. There is no wrong way to do morning pages.</li>
+                        <li><strong>Artist Dates:</strong> A weekly solo expedition to explore something that interests you. These "dates" feed your creative consciousness.</li>
+                        <li><strong>Weekly Exercises:</strong> Each week includes specific tasks and reflections designed to excavate and examine your creative identity.</li>
+                    </ul>
+                    
+                    <h3>How to Use This App</h3>
+                    <p>This companion app is designed to support you through your 12-week journey:</p>
+                    <ul>
+                        <li>Use the <strong>Morning Pages</strong> section to write your daily pages digitally (though handwriting is preferred)</li>
+                        <li>Track your progress through the <strong>Journey</strong> section, which contains all 12 weeks with detailed guidance</li>
+                        <li>Log your artist dates and maintain your streaks</li>
+                        <li>Access affirmations and key concepts whenever you need them</li>
+                    </ul>
+                    
+                    <h3>About Julia Cameron</h3>
+                    <p>Julia Cameron is an American teacher, author, artist, poet, playwright, novelist, filmmaker, composer, and journalist. She is best known for her book "The Artist's Way" and her work in the field of creativity. She has written over 40 books on creativity and spirituality.</p>
+                    
+                    <h3>Remember</h3>
+                    <p>The Artist's Way is a spiritual path to higher creativity. It is about recovering your creative self from a variety of blocks. The tools are simple but require commitment. Trust the process, and be gentle with yourself on this journey.</p>
+                    
+                    <p style="text-align: center; font-style: italic; color: var(--coral); margin-top: 2rem;">"Leap, and the net will appear." — Julia Cameron</p>
+                </div>
+            </div>
+        </section>
+    </div>
+    
+    <script>
+        // Application State
+        const state = {
+            currentSection: 'home',
+            currentWeek: parseInt(localStorage.getItem('aw-current-week')) || 1,
+            completedWeeks: JSON.parse(localStorage.getItem('aw-completed-weeks')) || {},
+            pagesStreak: parseInt(localStorage.getItem('aw-pages-streak')) || 0,
+            lastPageDate: localStorage.getItem('aw-last-page-date') || '',
+            artistDates: parseInt(localStorage.getItem('aw-artist-dates')) || 0,
+            writingTimer: null,
+            writingStartTime: null,
+            writingDuration: 0,
+            isDarkTheme: localStorage.getItem('aw-theme') === 'dark'
+        };
+        
+        // Week Data
+        const weeks = [
+            {
+                num: 1,
+                title: "Recovering a Sense of Safety",
+                subtitle: "Your Inner Artist Child",
+                concepts: [
+                    "Your inner artist is a child that needs safety and protection",
+                    "Shadow artists are people who live near creativity but never commit",
+                    "Your Censor is the internal critic that blocks creative expression",
+                    "Core negative beliefs sabotage our creative dreams",
+                    "Affirmations help rewire limiting beliefs"
+                ],
+                tasks: [
+                    "Morning Pages daily - 3 pages stream of consciousness, hand-written ideally",
+                    "Write your artist's prayer - ask for guidance on your creative journey",
+                    "List 10 things you enjoy but deny yourself",
+                    "Identify your top 5 'poisonous playmates' who discourage creativity",
+                    "Write affirmations and notice the 'blurts' (negative responses)",
+                    "Describe your childhood creative environment",
+                    "Name your inner Censor and draw it"
+                ],
+                artistDate: "Solo outing to a stationery/art supply shop. Let your inner child pick out something beautiful that sparks joy.",
+                affirmation: "I am a channel for God's creativity, and my work comes to good.",
+                quote: "The creative process is a spiritual path. It is about the mysterious source of inspiration and imagination.",
+                reflections: [
+                    "What is my earliest memory of being creative?",
+                    "Who told me I couldn't be an artist?",
+                    "What would I try if I knew I could not fail?"
+                ]
+            },
+            {
+                num: 2,
+                title: "Recovering a Sense of Identity",
+                subtitle: "Who Are You as an Artist?",
+                concepts: [
+                    "Crazymakers are people who create chaos to block your creativity",
+                    "Skepticism is a sophisticated form of creative block",
+                    "Attention is the most basic form of love and creative fuel",
+                    "The virtue trap keeps us from pursuing our own dreams",
+                    "Your artist identity may feel foreign at first"
+                ],
+                tasks: [
+                    "Morning Pages daily",
+                    "List 5 crazymakers in your life and how they divert your creative energy",
+                    "Write about what you would do if you had 5 other lives to live",
+                    "Plan and take your Artist Date",
+                    "List 20 things you enjoy doing, note when you last did each",
+                    "Write a letter from your 8-year-old self to present you",
+                    "Time travel: describe your ideal day in vivid detail"
+                ],
+                artistDate: "Somewhere you loved as a child - a playground, library, ice cream shop, or nature spot.",
+                affirmation: "I am willing to create. I am willing to learn to let myself create.",
+                quote: "When we are creating, we are most like God. We are creating something from nothing.",
+                reflections: [
+                    "Who am I if I don't create?",
+                    "What am I pretending not to know about my creativity?",
+                    "What would my life look like if I honored my creative dreams?"
+                ]
+            },
+            {
+                num: 3,
+                title: "Recovering a Sense of Power",
+                subtitle: "Anger as Creative Compass",
+                concepts: [
+                    "Anger is a map pointing to blocked creativity",
+                    "Synchronicity supports and guides the creative journey",
+                    "Shame keeps us small and blocks creative expression",
+                    "Growth requires us to abandon perfectionism",
+                    "Creative recovery is about progress, not perfection"
+                ],
+                tasks: [
+                    "Morning Pages daily",
+                    "Anger map: list 3 things that make you angry, what do they point to?",
+                    "Write about synchronicities you have noticed on your journey",
+                    "Describe your ideal creative life in vivid detail",
+                    "List 5 imaginary lives you'd like to explore",
+                    "Plan and take Artist Date",
+                    "Write an encouraging letter to your inner artist"
+                ],
+                artistDate: "Visit a museum or gallery you have never been to. Go alone and take your time.",
+                affirmation: "I am allowed to nurture my artist.",
+                quote: "Anger is meant to be acted upon. It is not meant to be acted out.",
+                reflections: [
+                    "What makes me furious? What does that fury point toward?",
+                    "What synchronicities am I ignoring?",
+                    "How can I use my anger as creative fuel?"
+                ]
+            },
+            {
+                num: 4,
+                title: "Recovering a Sense of Integrity",
+                subtitle: "Reading Deprivation Week",
+                concepts: [
+                    "Honest changes in habit and attitude support creativity",
+                    "Reading deprivation forces you to fill time with your own thoughts",
+                    "Buried dreams need excavating and honoring",
+                    "Sense of adventure feeds the creative spirit",
+                    "Time becomes a luxury when we stop consuming others' thoughts"
+                ],
+                tasks: [
+                    "Morning Pages daily",
+                    "READING DEPRIVATION: No reading for the entire week - no books, articles, social media, news",
+                    "List 5 things you wanted to do but were told were silly",
+                    "What changes would you make if you had no fear?",
+                    "Plan and take Artist Date",
+                    "Write about your relationship with time",
+                    "List 10 tiny changes you could make to support your creativity"
+                ],
+                artistDate: "Something physical and non-verbal: pottery class, dance, cooking, long nature walk.",
+                affirmation: "I treat myself and my creativity with dignity and respect.",
+                quote: "We are victims of our own internalized perfectionist, a nasty internal critic.",
+                reflections: [
+                    "What am I filling my time with to avoid creating?",
+                    "What buried dreams am I sitting on?",
+                    "How does reading deprivation change my inner landscape?"
+                ]
+            },
+            {
+                num: 5,
+                title: "Recovering a Sense of Possibility",
+                subtitle: "Embracing Creative Flow",
+                concepts: [
+                    "Limits can be virtues that focus creative energy",
+                    "Finding your own flow and rhythm is essential",
+                    "Forbidden joys are creative clues pointing to suppressed dreams",
+                    "Wishing is the beginning of creative manifestation",
+                    "Expanding comfort zones leads to creative growth"
+                ],
+                tasks: [
+                    "Morning Pages daily",
+                    "List 20 things you enjoy doing",
+                    "Write about your 'forbidden joys' - pleasures you deny yourself",
+                    "Take a creativity contract with yourself",
+                    "Visualize your creative future in detail",
+                    "Plan and take Artist Date",
+                    "List 5 people you admire creatively and why"
+                ],
+                artistDate: "Try something you always wanted to but felt was silly - finger painting, singing lessons, magic shop.",
+                affirmation: "I am willing to use my creative talents.",
+                quote: "Creativity is always a leap of faith. You're faced with a blank page, blank easel, or an empty stage.",
+                reflections: [
+                    "What would I do if money were no object?",
+                    "What creative risks am I avoiding?",
+                    "What brings me the most joy when I'm creating?"
+                ]
+            },
+            {
+                num: 6,
+                title: "Recovering a Sense of Abundance",
+                subtitle: "Money and Creative Energy",
+                concepts: [
+                    "Money and creativity are linked through energy",
+                    "Luxury comes from within, not from possessions",
+                    "The God/Worry Jar releases fears and anxieties",
+                    "Counting blessings shifts focus to abundance",
+                    "Creative abundance is our natural state"
+                ],
+                tasks: [
+                    "Morning Pages daily",
+                    "Create a God Jar / Worry Jar for releasing fears",
+                    "Track your spending for a week",
+                    "List 10 things you wish you had more money for",
+                    "Count your blessings: list 100 things you are grateful for",
+                    "Plan and take Artist Date",
+                    "Write about your beliefs about money and creativity"
+                ],
+                artistDate: "Take yourself somewhere luxurious - fancy tea shop, botanical garden, spa, beautiful hotel lobby.",
+                affirmation: "I am creatively abundant.",
+                quote: "God has lots of money. We are the ones who have a shortage.",
+                reflections: [
+                    "What is my money autobiography?",
+                    "How does my relationship with money affect my creativity?",
+                    "What abundance already exists in my life?"
+                ]
+            },
+            {
+                num: 7,
+                title: "Recovering a Sense of Connection",
+                subtitle: "Listening to Your Inner Artist",
+                concepts: [
+                    "Listening deeply to your inner artist voice",
+                    "Perfectionism is a refusal to move forward",
+                    "Jealousy is a creative signpost pointing to desires",
+                    "Risk-taking is essential for creative growth",
+                    "Creative U-turns happen when we abandon our path"
+                ],
+                tasks: [
+                    "Morning Pages daily",
+                    "Jealousy map: list people you are jealous of and what specifically triggers it",
+                    "Write about your perfectionism patterns",
+                    "Take a creative risk this week",
+                    "Plan and take Artist Date",
+                    "List 10 ways you could nurture your creative child",
+                    "Write about creative U-turns you have made"
+                ],
+                artistDate: "Attend a live creative event alone - open mic, poetry reading, gallery opening, concert.",
+                affirmation: "I am connected to a rich creative source.",
+                quote: "Perfectionism is not a quest for the best. It is a pursuit of the worst in ourselves.",
+                reflections: [
+                    "Who am I jealous of and why?",
+                    "What is perfectionism protecting me from?",
+                    "How can I listen more deeply to my inner artist?"
+                ]
+            },
+            {
+                num: 8,
+                title: "Recovering a Sense of Strength",
+                subtitle: "Surviving Creative Loss",
+                concepts: [
+                    "Artistic losses shape and redirect us",
+                    "The long game of creativity requires patience",
+                    "What looks like loss often redirects us to something better",
+                    "Age and creativity have no negative correlation",
+                    "Strength comes from moving through difficulties"
+                ],
+                tasks: [
+                    "Morning Pages daily",
+                    "Write about a significant creative loss or disappointment",
+                    "List 5 gains disguised as losses in your life",
+                    "Write about your relationship with age and creativity",
+                    "Plan and take Artist Date",
+                    "Write a 'creative monster hall of fame' - people who blocked you",
+                    "Write a forgiveness letter (to yourself or someone else)"
+                ],
+                artistDate: "Second-hand bookshop or charity shop exploration - find unexpected treasures.",
+                affirmation: "I have the strength to create.",
+                quote: "The creator made us creative. Our creativity is our gift from God.",
+                reflections: [
+                    "What creative losses still sting?",
+                    "What gifts came from those losses?",
+                    "How has my creativity evolved with age and experience?"
+                ]
+            },
+            {
+                num: 9,
+                title: "Recovering a Sense of Compassion",
+                subtitle: "Fear of Success",
+                concepts: [
+                    "Fear of success can be as paralyzing as fear of failure",
+                    "Enthusiasm is blocked creative energy seeking expression",
+                    "Self-compassion fuels sustainable creativity",
+                    "Creative blocks are often boundaries we need",
+                    "Becoming your own ally is essential"
+                ],
+                tasks: [
+                    "Morning Pages daily",
+                    "Write a compassionate letter to your inner artist",
+                    "List 5 fears about succeeding creatively",
+                    "Write about your earliest creative champion",
+                    "Plan and take Artist Date",
+                    "Design a self-care menu for creative dry spells",
+                    "Write about what 'enough' means to you"
+                ],
+                artistDate: "Something purely kind for yourself - massage, favorite meal, beautiful walk with no agenda.",
+                affirmation: "I gently nurture my creative self. I am enough.",
+                quote: "Compassion is the source of healing. It is the source of strength.",
+                reflections: [
+                    "What would happen if I actually succeeded?",
+                    "Who would be uncomfortable with my success?",
+                    "How can I be more compassionate with my creative journey?"
+                ]
+            },
+            {
+                num: 10,
+                title: "Recovering a Sense of Self-Protection",
+                subtitle: "Protecting Your Creative Energy",
+                concepts: [
+                    "Fame and success bring their own dangers",
+                    "Workaholism is a creative block disguised as productivity",
+                    "New work needs protection from premature criticism",
+                    "Boundaries are essential for creative protection",
+                    "Energy leaks drain creative power"
+                ],
+                tasks: [
+                    "Morning Pages daily",
+                    "Write a creative bill of rights",
+                    "Identify your top energy drains",
+                    "List people and situations you need boundaries with",
+                    "Plan and take Artist Date",
+                    "Write about your relationship with workaholism",
+                    "Create a 'sacred circle' of trusted creative supporters"
+                ],
+                artistDate: "Time in nature alone, no phone - forest, beach, mountain, park.",
+                affirmation: "I protect my creative time and energy.",
+                quote: "The creator made us creative. Our creativity is our gift from God. Our gift back to God is to use our creativity.",
+                reflections: [
+                    "Where am I leaking creative energy?",
+                    "What boundaries do I need to protect my creativity?",
+                    "How can I better protect my creative work?"
+                ]
+            },
+            {
+                num: 11,
+                title: "Recovering a Sense of Autonomy",
+                subtitle: "Creative Independence",
+                concepts: [
+                    "Accepting your own creativity fully and completely",
+                    "Independence from external validation",
+                    "Success defined on your own terms",
+                    "Daily creative practice as spiritual practice",
+                    "Your creative tribe supports your autonomy"
+                ],
+                tasks: [
+                    "Morning Pages daily",
+                    "Write your creative manifesto",
+                    "Define success on YOUR terms, not society's",
+                    "List 10 things you would do just for yourself",
+                    "Plan and take Artist Date",
+                    "Write about your relationship with external validation",
+                    "Design your ideal creative week, hour by hour"
+                ],
+                artistDate: "Art supply shop - buy materials for a medium you've never tried.",
+                affirmation: "I am an autonomous creative being.",
+                quote: "You are your only hope for a happy life. No one can rescue you from your creative blocks but you.",
+                reflections: [
+                    "What does creative success look like for ME?",
+                    "Whose approval am I still seeking?",
+                    "How can I be more autonomous in my creative choices?"
+                ]
+            },
+            {
+                num: 12,
+                title: "Recovering a Sense of Faith",
+                subtitle: "Trusting the Creative Process",
+                concepts: [
+                    "Trusting the mysterious creative process",
+                    "The mystery at the heart of all creativity",
+                    "This is the beginning, not the end",
+                    "Faith in your creative journey",
+                    "The ongoing practice of creativity"
+                ],
+                tasks: [
+                    "Morning Pages daily",
+                    "Write a letter to yourself one year from now",
+                    "Review your morning pages from all 12 weeks - note themes and growth",
+                    "Plan a creative pilgrimage day",
+                    "Create a creativity maintenance plan for after the course",
+                    "Write a gratitude letter to your inner artist",
+                    "Celebrate! Plan something special to mark completing the journey"
+                ],
+                artistDate: "Full creative pilgrimage day - visit galleries, studios, creative spaces.",
+                affirmation: "I trust my creativity. I have faith in my journey.",
+                quote: "Leap, and the net will appear.",
+                reflections: [
+                    "How have I changed over 12 weeks?",
+                    "What is my creative commitment going forward?",
+                    "What have I learned about faith and creativity?"
+                ]
+            }
+        ];
+        
+        // Initialize app
+        function initApp() {
+            initTheme();
+            populateWeeks();
+            updateStats();
+            loadMorningPages();
+            updateCurrentWeekDisplay();
+            
+            // Auto-save morning pages every 30 seconds
+            setInterval(autoSaveMorningPages, 30000);
+        }
+        
+        // Theme Management
+        function initTheme() {
+            if (state.isDarkTheme) {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                document.getElementById('theme-icon').textContent = '☀️';
+            }
+        }
+        
+        function toggleTheme() {
+            state.isDarkTheme = !state.isDarkTheme;
+            const themeIcon = document.getElementById('theme-icon');
+            
+            if (state.isDarkTheme) {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                themeIcon.textContent = '☀️';
+                localStorage.setItem('aw-theme', 'dark');
+            } else {
+                document.documentElement.removeAttribute('data-theme');
+                themeIcon.textContent = '🌙';
+                localStorage.setItem('aw-theme', 'light');
+            }
+        }
+        
+        // Navigation
+        function showSection(sectionName) {
+            // Hide all sections
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Show target section
+            document.getElementById(sectionName).classList.add('active');
+            
+            // Update nav
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            document.querySelector(`[data-section="${sectionName}"]`).classList.add('active');
+            
+            state.currentSection = sectionName;
+        }
+        
+        function showCurrentWeek() {
+            showSection('journey');
+            setTimeout(() => {
+                const weekCard = document.querySelector(`.week-${state.currentWeek}`);
+                if (weekCard) {
+                    weekCard.scrollIntoView({ behavior: 'smooth' });
+                    if (!weekCard.classList.contains('expanded')) {
+                        toggleWeekExpansion(state.currentWeek);
+                    }
+                }
+            }, 300);
+        }
+        
+        // Week Management
+        function populateWeeks() {
+            const container = document.getElementById('weeks-container');
+            container.innerHTML = '';
+            
+            weeks.forEach(week => {
+                const isCompleted = state.completedWeeks[week.num];
+                const weekElement = document.createElement('div');
+                weekElement.className = `week-card week-${week.num}`;
+                
+                weekElement.innerHTML = `
+                    <div class="week-header" onclick="toggleWeekExpansion(${week.num})">
+                        <div class="week-number ${isCompleted ? 'completed' : ''}">
+                            ${week.num}
+                        </div>
+                        <div class="week-info">
+                            <h2 class="week-title">Week ${week.num} - ${week.title}</h2>
+                            <p class="week-theme">${week.subtitle}</p>
+                            <div class="week-status">
+                                ${isCompleted ? '✓ Completed' : 'Not started'}
+                            </div>
+                        </div>
+                        <div class="expand-icon">▼</div>
+                    </div>
+                    <div class="week-content">
+                        <div class="week-details">
+                            <div class="detail-section">
+                                <h4 class="detail-title">🧠 Core Concepts</h4>
+                                <div class="detail-content">
+                                    <ul>
+                                        ${week.concepts.map(concept => `<li>${concept}</li>`).join('')}
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <div class="detail-section">
+                                <h4 class="detail-title">📝 Weekly Tasks</h4>
+                                <div class="detail-content">
+                                    <ul>
+                                        ${week.tasks.map(task => `<li>${task}</li>`).join('')}
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <div class="detail-section">
+                                <h4 class="detail-title">🎭 Artist Date</h4>
+                                <div class="detail-content">
+                                    <p>${week.artistDate}</p>
+                                </div>
+                            </div>
+                            
+                            <div class="detail-section">
+                                <h4 class="detail-title">💝 Weekly Affirmation</h4>
+                                <div class="detail-content">
+                                    <p><em>"${week.affirmation}"</em></p>
+                                </div>
+                            </div>
+                            
+                            <div class="detail-section">
+                                <h4 class="detail-title">💭 Reflection Questions</h4>
+                                <div class="detail-content">
+                                    <ul>
+                                        ${week.reflections.map(question => `<li>${question}</li>`).join('')}
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <div class="detail-section">
+                                <h4 class="detail-title">📖 Key Quote</h4>
+                                <div class="detail-content">
+                                    <p><em>"${week.quote}"</em> — Julia Cameron</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="week-completion">
+                            <label class="complete-checkbox">
+                                <input type="checkbox" ${isCompleted ? 'checked' : ''} 
+                                       onchange="toggleWeekCompletion(${week.num}, this.checked)">
+                                Mark week as complete
+                            </label>
+                        </div>
+                    </div>
+                `;
+                
+                container.appendChild(weekElement);
+            });
+        }
+        
+        function toggleWeekExpansion(weekNum) {
+            const weekCard = document.querySelector(`.week-${weekNum}`);
+            weekCard.classList.toggle('expanded');
+        }
+        
+        function toggleWeekCompletion(weekNum, isCompleted) {
+            if (isCompleted) {
+                state.completedWeeks[weekNum] = true;
+            } else {
+                delete state.completedWeeks[weekNum];
+            }
+            
+            localStorage.setItem('aw-completed-weeks', JSON.stringify(state.completedWeeks));
+            
+            // Update visual state
+            const weekNumber = document.querySelector(`.week-${weekNum} .week-number`);
+            const weekStatus = document.querySelector(`.week-${weekNum} .week-status`);
+            
+            if (isCompleted) {
+                weekNumber.classList.add('completed');
+                weekStatus.innerHTML = '✓ Completed';
+            } else {
+                weekNumber.classList.remove('completed');
+                weekStatus.innerHTML = 'Not started';
+            }
+            
+            updateStats();
+        }
+        
+        // Stats Management
+        function updateStats() {
+            const completedCount = Object.keys(state.completedWeeks).length;
+            
+            // Update home stats
+            document.getElementById('current-week-num').textContent = state.currentWeek;
+            document.getElementById('pages-streak').textContent = state.pagesStreak;
+            document.getElementById('weeks-completed').textContent = completedCount;
+            document.getElementById('artist-dates').textContent = state.artistDates;
+            
+            // Update journey progress
+            const progressPercent = (completedCount / 12) * 100;
+            document.getElementById('journey-progress-fill').style.width = `${progressPercent}%`;
+            document.getElementById('journey-progress-text').textContent = `${completedCount} / 12 weeks completed`;
+        }
+        
+        function updateCurrentWeekDisplay() {
+            const currentWeek = weeks[state.currentWeek - 1];
+            document.getElementById('current-week-title').textContent = `Week ${currentWeek.num} - ${currentWeek.title}`;
+            document.getElementById('current-affirmation-text').textContent = `"${currentWeek.affirmation}"`;
+        }
+        
+        // Morning Pages Management
+        function loadMorningPages() {
+            const today = new Date().toISOString().split('T')[0];
+            const savedPages = localStorage.getItem(`aw-pages-${today}`);
+            
+            if (savedPages) {
+                document.getElementById('pages-textarea').value = savedPages;
+                updateWordCount();
+            }
+        }
+        
+        function autoSaveMorningPages() {
+            const content = document.getElementById('pages-textarea').value;
+            if (content.trim()) {
+                const today = new Date().toISOString().split('T')[0];
+                localStorage.setItem(`aw-pages-${today}`, content);
+                document.getElementById('last-saved').textContent = `Auto-saved at ${new Date().toLocaleTimeString()}`;
+            }
+        }
+        
+        function savePages() {
+            autoSaveMorningPages();
+            
+            // Update streak if this is first pages of the day
+            const today = new Date().toISOString().split('T')[0];
+            if (state.lastPageDate !== today) {
+                const yesterday = new Date(Date.now() - 86400000).toISOString().split('T')[0];
+                
+                if (state.lastPageDate === yesterday) {
+                    state.pagesStreak++;
+                } else {
+                    state.pagesStreak = 1;
+                }
+                
+                state.lastPageDate = today;
+                localStorage.setItem('aw-pages-streak', state.pagesStreak);
+                localStorage.setItem('aw-last-page-date', today);
+                
+                updateStats();
+            }
+            
+            document.getElementById('last-saved').textContent = `Saved at ${new Date().toLocaleTimeString()}`;
+        }
+        
+        function clearPages() {
+            if (confirm('Are you sure you want to clear your morning pages? This cannot be undone.')) {
+                document.getElementById('pages-textarea').value = '';
+                updateWordCount();
+            }
+        }
+        
+        function updateWordCount() {
+            const content = document.getElementById('pages-textarea').value;
+            const words = content.trim() ? content.trim().split(/\s+/).length : 0;
+            const pages = Math.min(3, Math.ceil(words / 250)); // Roughly 250 words per page
+            
+            document.getElementById('word-count').textContent = words;
+            document.getElementById('pages-today').textContent = `${pages}/3`;
+        }
+        
+        // Writing Timer
+        function toggleTimer() {
+            const button = document.getElementById('start-timer');
+            
+            if (state.writingTimer) {
+                // Stop timer
+                clearInterval(state.writingTimer);
+                state.writingTimer = null;
+                button.textContent = 'Start Writing';
+                button.classList.remove('active');
+            } else {
+                // Start timer
+                state.writingStartTime = Date.now();
+                state.writingTimer = setInterval(updateWritingTime, 1000);
+                button.textContent = 'Stop Timer';
+                button.classList.add('active');
+            }
+        }
+        
+        function updateWritingTime() {
+            if (state.writingStartTime) {
+                const elapsed = Math.floor((Date.now() - state.writingStartTime) / 1000);
+                const minutes = Math.floor(elapsed / 60);
+                const seconds = elapsed % 60;
+                document.getElementById('writing-time').textContent = 
+                    `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            }
+        }
+        
+        function toggleDontLookBack() {
+            const writingArea = document.getElementById('writing-area');
+            const button = document.getElementById('dont-look-back');
+            
+            writingArea.classList.toggle('dont-look-back');
+            button.classList.toggle('active');
+        }
+        
+        // Artist Date Management
+        function logArtistDate() {
+            const description = prompt('Describe your artist date:');
+            if (description && description.trim()) {
+                state.artistDates++;
+                localStorage.setItem('aw-artist-dates', state.artistDates);
+                
+                // Save the date entry
+                const today = new Date().toISOString().split('T')[0];
+                const existingDates = JSON.parse(localStorage.getItem('aw-artist-date-log') || '{}');
+                existingDates[today] = description.trim();
+                localStorage.setItem('aw-artist-date-log', JSON.stringify(existingDates));
+                
+                updateStats();
+                alert('Artist date logged successfully!');
+            }
+        }
+        
+        // Service Worker Registration
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                const swCode = `
+                    const CACHE_NAME = 'artists-way-v1';
+                    const urlsToCache = ['/'];
+                    
+                    self.addEventListener('install', event => {
+                        event.waitUntil(
+                            caches.open(CACHE_NAME)
+                                .then(cache => cache.addAll(urlsToCache))
+                        );
+                    });
+                    
+                    self.addEventListener('fetch', event => {
+                        event.respondWith(
+                            caches.match(event.request)
+                                .then(response => response || fetch(event.request))
+                        );
+                    });
+                `;
+                
+                const blob = new Blob([swCode], { type: 'application/javascript' });
+                const swUrl = URL.createObjectURL(blob);
+                
+                navigator.serviceWorker.register(swUrl)
+                    .then(registration => {
+                        console.log('SW registered successfully');
+                    })
+                    .catch(error => {
+                        console.log('SW registration failed');
+                    });
+            });
+        }
+        
+        // Initialize the app when DOM is loaded
+        document.addEventListener('DOMContentLoaded', initApp);
+    </script>
 </body>
 </html>
